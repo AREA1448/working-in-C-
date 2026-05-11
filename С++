@@ -1,0 +1,133 @@
+#include <iostream>
+#include <string>
+#include <iomanip>
+
+using namespace std;
+
+void calculateAverages(int* arr, int size) {
+    if (size <= 0) {
+        cout << "Empty array!\n";
+        return;
+    }
+    
+    int sumEven = 0, countEven = 0;
+    int sumOdd = 0, countOdd = 0;
+    
+    int* ptr = arr;                    
+    int* end = arr + size;             
+    
+    while (ptr < end) {
+        if (*ptr % 2 == 0) {
+            sumEven += *ptr;
+            countEven++;
+        } else {
+            sumOdd += *ptr;
+            countOdd++;
+        }
+        ptr++;                        
+    }
+    
+    cout << fixed << setprecision(2);
+    cout << "=== Average of even and odd numbers ===\n";
+    if (countEven > 0)
+        cout << "Average of even numbers: " << (double)sumEven / countEven << endl;
+    else
+        cout << "There are no even numbers.\n";
+    
+    if (countOdd > 0)
+        cout << "Average odd: " << (double)sumOdd / countOdd << endl;
+    else
+        cout << "There are no odd numbers.\n";
+    cout << "---------------------------------\n";
+}
+
+void findLongestAndShortest(string* arr, int size) {
+    if (size <= 0) {
+        cout << "Empty array of strings!\n";
+        return;
+    }
+    
+    string* ptr = arr;
+    string* longest = arr;
+    string* shortest = arr;
+    
+    for (int i = 1; i < size; i++) {
+        ptr = arr + i;                    
+        
+        if (ptr->length() > longest->length()) {
+            longest = ptr;
+        }
+        if (ptr->length() < shortest->length()) {
+            shortest = ptr;
+        }
+    }
+    
+    cout << "=== Longest and shortest line ===\n";
+    cout << "Longest: \"" << *longest << "\" (length = " << longest->length() << ")\n";
+    cout << "Shortest: \"" << *shortest << "\" (length = " << shortest->length() << ")\n";
+    cout << "---------------------------------\n";
+}
+
+void sumReverse(double* arr, int size) {
+    if (size <= 0) {
+        cout << "Empty array!\n";
+        return;
+    }
+    
+    double sum = 0.0;
+    double* ptr = arr + size - 1;        
+    
+    while (ptr >= arr) {
+        sum += *ptr;
+        ptr--;                            
+    }
+    
+    cout << "=== Sum of elements (reverse order) ===\n";
+    cout << "Sum = " << fixed << setprecision(2) << sum << endl;
+    cout << "---------------------------------\n";
+}
+
+// ===================== MAIN =====================
+int main() {
+    setlocale(LC_ALL, "uk_UA");
+    
+    int n1;
+    cout << "Enter the number of elements for the first array:";
+    cin >> n1;
+    
+    int* arr1 = new int[n1];
+    cout << "Enter " << n1 << " integers:\n";
+    for (int i = 0; i < n1; i++) {
+        cin >> arr1[i];
+    }
+    calculateAverages(arr1, n1);
+    
+    int n2;
+    cout << "\nEnter the number of rows: ";
+    cin >> n2;
+    cin.ignore();                     
+    
+    string* arr2 = new string[n2];
+    cout << "Enter " << n2 << " lines:\n";
+    for (int i = 0; i < n2; i++) {
+        getline(cin, arr2[i]);
+    }
+    findLongestAndShortest(arr2, n2);
+    
+    int n3;
+    cout << "\nEnter the number of real numbers: ";
+    cin >> n3;
+    
+    double* arr3 = new double[n3];
+    cout << "Enter " << n3 << " real numbers:\n";
+    for (int i = 0; i < n3; i++) {
+        cin >> arr3[i];
+    }
+    sumReverse(arr3, n3);
+    
+    delete[] arr1;
+    delete[] arr2;
+    delete[] arr3;
+    
+    return 0;
+}
